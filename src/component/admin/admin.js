@@ -269,6 +269,31 @@ const AdminPage = () => {
       }
     });
   };
+
+  const handleDataCreate = (event, index, lang) => {
+    const createdTopic = { ...selectedTopic };
+    const createdContent = [...updatedTopic.content];
+
+    createdContent[index] = {
+      ...updatedContent[index],
+      [lang]: event.target.value,
+    };
+
+    createdTopic.content = updatedContent;
+
+    setSelectedTopic(updatedTopic);
+    setTopics((prevTopics) => {
+      if (Array.isArray(prevTopics)) {
+        return prevTopics.map((topic) =>
+          topic._id === updatedTopic._id ? updatedTopic : topic
+        );
+      } else {
+        console.error("prevTopics is not an array:", prevTopics);
+        return [];
+      }
+    });
+  };
+  
   const handleDataUpdate = () => {
     axios
       .post(
